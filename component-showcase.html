@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RuknApp Component Showcase</title>
+    <style>
+        /* Design System Variables */
+        :root {
+            /* Primary Brand Colors (Orange) - Updated to match repository */
+            --primary-50: #FEF7E6;
+            --primary-100: #FDEDC8;
+            --primary-200: #FBD799;
+            --primary-300: #F8C16A;
+            --primary-400: #F6B13B;
+            --primary-500: #F5A623;
+            --primary-600: #E59510;
+            --primary-700: #C17D0A;
+            --primary-800: #9D6608;
+            --primary-900: #7A4F06;
+
+            /* Secondary & Supporting Colors (Slate) - Updated to match repository */
+            --secondary-50: #F8FAFC;
+            --secondary-100: #F1F5F9;
+            --secondary-200: #E2E8F0;
+            --secondary-300: #CBD5E1;
+            --secondary-400: #94A3B8;
+            --secondary-500: #64748B;
+            --secondary-600: #475569;
+            --secondary-700: #334155;
+            --secondary-800: #1E293B;
+            --secondary-900: #0F172A;
+
+            /* Neutral Colors (Gray scale) */
+            --neutral-0: #FFFFFF;
+            --neutral-50: #FAFAFA;
+            --neutral-100: #F5F5F5;
+            --neutral-200: #E5E5E5;
+            --neutral-300: #D4D4D4;
+            --neutral-400: #A3A3A3;
+            --neutral-500: #737373;
+            --neutral-600: #525252;
+            --neutral-700: #404040;
+            --neutral-800: #262626;
+            --neutral-900: #171717;
+            --neutral-1000: #000000;
+
+            /* Status & Semantic Colors */
+            --success-50: #F0FDF4;
+            --success-100: #DCFCE7;
+            --success-200: #BBF7D0;
+            --success-300: #86EFAC;
+            --success-400: #4ADE80;
+            --success-500: #22C55E;
+            --success-600: #16A34A;
+            --success-700: #15803D;
+            --success-800: #166534;
+            --success-900: #14532D;
+
+            --warning-50: #FFFBEB;
+            --warning-100: #FEF3C7;
+            --warning-200: #FDE68A;
+            --warning-300: #FCD34D;
+            --warning-400: #FBBF24;
+            --warning-500: #F59E0B;
+            --warning-600: #D97706;
+            --warning-700: #B45309;
+            --warning-800: #92400E;
+            --warning-900: #78350F;
+
+            --error-50: #FEF2F2;
+            --error-100: #FEE2E2;
+            --error-200: #FECACA;
+            --error-300: #FCA5A5;
+            --error-400: #F87171;
+            --error-500: #EF4444;
+            --error-600: #DC2626;
+            --error-700: #B91C1C;
+            --error-800: #991B1B;
+            --error-900: #7F1D1D;
+
+            --info-50: #EFF6FF;
+            --info-100: #DBEAFE;
+            --info-200: #BFDBFE;
+            --info-300: #93C5FD;
+            --info-400: #60A5FA;
+            --info-500: #3B82F6;
+            --info-600: #2563EB;
+            --info-700: #1D4ED8;
+            --info-800: #1E40AF;
+            --info-900: #1E3A8A;
+
+            /* Interactive Colors */
+            --interactive-primary: var(--primary-500);
+            --interactive-primary-hover: var(--primary-600);
+            --interactive-primary-pressed: var(--primary-700);
+            --text-inverse: var(--neutral-0);
+
+            /* Text Colors */
+            --text-primary: var(--secondary-900);
+            --text-secondary: var(--secondary-600);
+            --text-muted: var(--secondary-500);
+            --text-tertiary: var(--neutral-500);
+
+            /* Background Colors */
+            --bg-primary: var(--neutral-0);
+            --bg-secondary: var(--secondary-50);
+            --bg-tertiary: var(--secondary-100);
+
+            /* Surface Colors */
+            --surface-primary: var(--neutral-0);
+            --surface-secondary: var(--neutral-100);
+            --surface-elevated: var(--neutral-0);
+
+            /* Border Colors */
+            --border-primary: var(--neutral-300);
+            --border-secondary: var(--neutral-200);
+
+            /* Status Colors */
+            --status-error: var(--error-500);
+            --status-success: var(--success-500);
+            --status-warning: var(--warning-500);
+            --status-info: var(--info-500);
+
+            /* Spacing Scale (4pt grid) */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --space-10: 40px;
+            --space-12: 48px;
+            --space-16: 64px;
+
+            /* Typography Scale */
+            --font-size-xs: 12px;
+            --font-size-sm: 14px;
+            --font-size-base: 16px;
+            --font-size-lg: 18px;
+            --font-size-xl: 20px;
+            --font-size-2xl: 24px;
+            --font-size-3xl: 30px;
+            --font-size-4xl: 36px;
+
+            /* Font Weights */
+            --font-light: 300;
+            --font-normal: 400;
+            --font-medium: 500;
+            --font-semibold: 600;
+            --font-bold: 700;
+
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+            /* Layout */
+            --container-max-width: 1200px;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--primary-100);
+        }
+
+        .showcase-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--bg-primary);
+            border-right: 1px solid var(--secondary-200);
+            padding: var(--space-6);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-bold);
+            color: var(--primary-600);
+            margin-bottom: var(--space-8);
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: var(--space-2);
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: var(--space-3) var(--space-4);
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background-color: var(--primary-50);
+            color: var(--primary-700);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            max-width: calc(100vw - var(--sidebar-width));
+            padding: var(--space-8);
+            overflow-y: auto;
+        }
+
+        .section {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-8);
+            margin-bottom: var(--space-8);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--secondary-200);
+        }
+
+        .section-title {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-bold);
+            margin-bottom: var(--space-4);
+            color: var(--text-primary);
+        }
+
+        .section-description {
+            font-size: var(--font-size-lg);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-6);
+        }
+
+        /* Component Grid */
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-6);
+            margin-bottom: var(--space-8);
+        }
+
+        .component-demo {
+            background: var(--bg-primary);
+            border: 1px solid var(--secondary-200);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+        }
+
+        .component-title {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-semibold);
+            margin-bottom: var(--space-4);
+            color: var(--text-primary);
+        }
+
+        .demo-content {
+            margin-bottom: var(--space-4);
+        }
+
+        .code-snippet {
+            background: var(--secondary-100);
+            border: 1px solid var(--secondary-200);
+            border-radius: var(--radius-md);
+            padding: var(--space-4);
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: var(--font-size-sm);
+            overflow-x: auto;
+        }
+
+        /* Button Components */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-3);
+            margin-bottom: var(--space-4);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-3) var(--space-6);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-medium);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: 44px;
+        }
+
+        .btn-primary {
+            background-color: var(--interactive-primary);
+            color: var(--text-inverse);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: var(--interactive-primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-200);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background-color: var(--secondary-300);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--interactive-primary);
+            border: 1px solid var(--interactive-primary);
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            background-color: var(--primary-50);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-sm {
+            padding: var(--space-2) var(--space-4);
+            font-size: var(--font-size-xs);
+            min-height: 32px;
+        }
+
+        .btn-lg {
+            padding: var(--space-4) var(--space-8);
+            font-size: var(--font-size-base);
+            min-height: 52px;
+        }
+
+        /* Card Components */
+        .card {
+            background: var(--bg-primary);
+            border: 1px solid var(--secondary-200);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-header {
+            padding: var(--space-4);
+            border-bottom: 1px solid var(--secondary-200);
+        }
+
+        .card-body {
+            padding: var(--space-4);
+        }
+
+        .card-footer {
+            padding: var(--space-4);
+            border-top: 1px solid var(--secondary-200);
+            background: var(--bg-secondary);
+        }
+
+        /* Text Input Components */
+        .form-group {
+            margin-bottom: var(--space-4);
+        }
+
+        .form-label {
+            display: block;
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-medium);
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .text-input {
+            width: 100%;
+            padding: var(--space-3) var(--space-4);
+            border: 1px solid var(--secondary-300);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-sm);
+            background: var(--bg-primary);
+            transition: border-color 0.2s ease;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: var(--interactive-primary);
+            box-shadow: 0 0 0 3px rgba(250, 98, 51, 0.1);
+        }
+
+        .text-input.error {
+            border-color: #ef4444;
+        }
+
+        .text-input:disabled {
+            background: var(--secondary-100);
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        /* Avatar */
+        .avatar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-full);
+            background: var(--primary-100);
+            color: var(--primary-700);
+            font-weight: var(--font-semibold);
+            overflow: hidden;
+        }
+
+        .avatar-sm {
+            width: 32px;
+            height: 32px;
+            font-size: var(--font-size-sm);
+        }
+
+        .avatar-md {
+            width: 48px;
+            height: 48px;
+            font-size: var(--font-size-lg);
+        }
+
+        .avatar-lg {
+            width: 64px;
+            height: 64px;
+            font-size: var(--font-size-xl);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Chip */
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--space-1) var(--space-3);
+            background: var(--secondary-100);
+            color: var(--text-primary);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-medium);
+        }
+
+        .chip-primary {
+            background: var(--primary-100);
+            color: var(--primary-700);
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--secondary-200);
+            margin-bottom: var(--space-4);
+        }
+
+        .nav-tab {
+            padding: var(--space-3) var(--space-4);
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-tab:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-tab.active {
+            color: var(--interactive-primary);
+            border-bottom-color: var(--interactive-primary);
+        }
+
+        /* Loading Animations */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Enhanced Component Styles */
+        .component-demo {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .component-demo:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Focus States */
+        .btn:focus,
+        .text-input:focus,
+        button:focus {
+            outline: 2px solid var(--interactive-primary);
+            outline-offset: 2px;
+        }
+
+        /* Enhanced Card Hover */
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+            transition: all 0.2s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .showcase-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: static;
+            }
+
+            .main-content {
+                max-width: 100%;
+                padding: var(--space-4);
+            }
+
+            .component-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: var(--space-2);
+            }
+        }
+
+        /* Dark Mode Support (for future enhancement) */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: var(--secondary-100);
+                --bg-secondary: var(--secondary-200);
+                --text-primary: var(--secondary-900);
+                --text-secondary: var(--secondary-700);
+                --border-primary: var(--secondary-300);
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .sidebar { display: none; }
+            .main-content { max-width: 100%; padding: 0; }
+            .component-demo { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="showcase-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">RuknApp</div>
+            <nav>
+                <ul class="sidebar-nav">
+                    <li><a href="#introduction" class="active">Introduction</a></li>
+                    <li><a href="#design-tokens">Design Tokens</a></li>
+                    <li><a href="#buttons">Buttons</a></li>
+                    <li><a href="#cards">Cards</a></li>
+                    <li><a href="#inputs">Text Inputs</a></li>
+                    <li><a href="#avatars">Avatars</a></li>
+                    <li><a href="#chips">Chips</a></li>
+                    <li><a href="#navigation">Navigation Bar</a></li>
+                    <li><a href="#tabbar">Tab Bar</a></li>
+                    <li><a href="#containers">Containers</a></li>
+                    <li><a href="#grid">Grid System</a></li>
+                    <li><a href="#stack">Stack Layout</a></li>
+                    <li><a href="#list">List Components</a></li>
+                    <li><a href="#loading">Loading States</a></li>
+                    <li><a href="#modals">Modals</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Introduction Section -->
+            <section id="introduction" class="section">
+                <h1 class="section-title">RuknApp Component Showcase</h1>
+                <p class="section-description">
+                    A comprehensive showcase of RuknApp's design system components, built with a mobile-first approach
+                    and featuring an orange-based color palette with semantic naming.
+                </p>
+
+                <div class="component-demo">
+                    <h3 class="component-title">Design System Overview</h3>
+                    <div class="demo-content">
+                        <ul style="color: var(--text-secondary); line-height: 1.8;">
+                            <li><strong>Color Palette:</strong> Orange-based primary colors with semantic naming</li>
+                            <li><strong>Typography:</strong> 15-level scale system for consistent text sizing</li>
+                            <li><strong>Spacing:</strong> 12-step 4pt grid system for consistent layouts</li>
+                            <li><strong>Shadows:</strong> Elevation system for depth and hierarchy</li>
+                            <li><strong>Responsive:</strong> Mobile-first design with breakpoint-based adaptations</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Design Tokens Section -->
+            <section id="design-tokens" class="section">
+                <h2 class="section-title">Design Tokens</h2>
+                <p class="section-description">Comprehensive design system tokens ensuring consistency across all components and platforms.</p>
+
+                <div class="component-grid">
+                    <!-- Primary Colors -->
+                    <div class="component-demo">
+                        <h3 class="component-title">Primary Colors (Orange)</h3>
+                        <div class="demo-content">
+                            <div style="display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 12px;">
+                                <div style="background: var(--primary-50); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #000000;">50</div>
+                                <div style="background: var(--primary-100); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #000000;">100</div>
+                                <div style="background: var(--primary-200); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--secondary-900);">200</div>
+                                <div style="background: var(--primary-300); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--neutral-0);">300</div>
+                                <div style="background: var(--primary-400); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--neutral-0);">400</div>
+                                <div style="background: var(--primary-500); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--neutral-0); font-weight: bold;">500</div>
+                                <div style="background: var(--primary-600); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--neutral-0);">600</div>
+                                <div style="background: var(--primary-700); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--neutral-0);">700</div>
+                                <div style="background: var(--primary-800); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--neutral-0);">800</div>
+                                <div style="background: var(--primary-900); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--neutral-0);">900</div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">--primary-500: #F5A623; /* Brand Primary */</div>
+                    </div>
+
+                    <!-- Secondary Colors -->
+                    <div class="component-demo">
+                        <h3 class="component-title">Secondary Colors (Slate)</h3>
+                        <div class="demo-content">
+                            <div style="display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 12px;">
+                                <div style="background: var(--secondary-50); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #000000;">50</div>
+                                <div style="background: var(--secondary-100); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #000000;">100</div>
+                                <div style="background: var(--secondary-200); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #000000;">200</div>
+                                <div style="background: var(--secondary-300); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--secondary-800);">300</div>
+                                <div style="background: var(--secondary-400); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--secondary-800);">400</div>
+                                <div style="background: var(--secondary-500); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--neutral-0);">500</div>
+                                <div style="background: var(--secondary-600); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--neutral-0);">600</div>
+                                <div style="background: var(--secondary-700); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--neutral-0);">700</div>
+                                <div style="background: var(--secondary-800); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--neutral-0);">800</div>
+                                <div style="background: var(--secondary-300); height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--secondary-800);">300</div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">--secondary-800: #1E293B; /* Dark Surface */</div>
+                    </div>
+
+                    <!-- Status Colors -->
+                    <div class="component-demo">
+                        <h3 class="component-title">Status Colors</h3>
+                        <div class="demo-content">
+                            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;">
+                                <div style="background: var(--success-500); height: 40px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--neutral-0); font-size: 12px; font-weight: 500;">Success</div>
+                                <div style="background: var(--warning-500); height: 40px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--secondary-900); font-size: 12px; font-weight: 500;">Warning</div>
+                                <div style="background: var(--error-500); height: 40px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--neutral-0); font-size: 12px; font-weight: 500;">Error</div>
+                                <div style="background: var(--info-500); height: 40px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--neutral-0); font-size: 12px; font-weight: 500;">Info</div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+--status-success: var(--success-500);<br>
+--status-warning: var(--warning-500);<br>
+--status-error: var(--error-500);<br>
+--status-info: var(--info-500);</div>
+                    </div>
+
+                    <!-- Typography Scale -->
+                    <div class="component-demo">
+                        <h3 class="component-title">Typography Scale</h3>
+                        <div class="demo-content">
+                            <div style="margin-bottom: 12px;">
+                                <div style="font-size: 32px; line-height: 40px; font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">Display Large</div>
+                                <div style="font-size: 28px; line-height: 36px; font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">Display Medium</div>
+                                <div style="font-size: 24px; line-height: 32px; font-weight: 600; margin-bottom: 8px; color: var(--text-primary);">Display Small</div>
+                            </div>
+                            <div style="margin-bottom: 12px;">
+                                <div style="font-size: 22px; line-height: 28px; font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">H1 Heading</div>
+                                <div style="font-size: 20px; line-height: 26px; font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">H2 Heading</div>
+                                <div style="font-size: 18px; line-height: 24px; font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">H3 Heading</div>
+                                <div style="font-size: 16px; line-height: 22px; font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">H4 Heading</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 16px; line-height: 24px; font-weight: 400; margin-bottom: 4px; color: var(--text-primary);">Body Large</div>
+                                <div style="font-size: 14px; line-height: 20px; font-weight: 400; margin-bottom: 4px; color: var(--text-secondary);">Body Medium</div>
+                                <div style="font-size: 12px; line-height: 16px; font-weight: 400; color: var(--text-secondary);">Body Small</div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+font-size: 22px; /* H1 */<br>
+font-weight: 600; /* Semibold */<br>
+line-height: 28px;</div>
+                    </div>
+
+                    <!-- Spacing System -->
+                    <div class="component-demo">
+                        <h3 class="component-title">Spacing System (4pt Grid)</h3>
+                        <div class="demo-content">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                                <div style="display: flex; align-items: center; gap: 4px;">
+                                    <div style="width: 4px; height: 24px; background: var(--primary-300); border-radius: 2px;"></div>
+                                    <span style="font-size: 12px; color: var(--text-secondary);">4px</div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 4px;">
+                                    <div style="width: 8px; height: 24px; background: var(--primary-400); border-radius: 2px;"></div>
+                                    <span style="font-size: 12px; color: var(--text-secondary);">8px</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 4px;">
+                                    <div style="width: 12px; height: 24px; background: var(--primary-500); border-radius: 2px;"></div>
+                                    <span style="font-size: 12px; color: var(--text-secondary);">12px</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 4px;">
+                                    <div style="width: 16px; height: 24px; background: var(--primary-600); border-radius: 2px;"></div>
+                                    <span style="font-size: 12px; color: var(--text-secondary);">16px</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 4px;">
+                                    <div style="width: 24px; height: 24px; background: var(--primary-700); border-radius: 2px;"></div>
+                                    <span style="font-size: 12px; color: var(--text-secondary);">24px</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+--space-1: 4px; /* Micro */<br>
+--space-4: 16px; /* Standard */<br>
+--space-8: 32px; /* Large */</div>
+                    </div>
+
+                    <!-- Shadow System -->
+                    <div class="component-demo">
+                        <h3 class="component-title">Shadow System</h3>
+                        <div class="demo-content">
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div style="padding: 16px; background: var(--bg-primary); border-radius: 8px; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); border: 1px solid var(--border-primary);">Small Shadow</div>
+                                <div style="padding: 16px; background: var(--bg-primary); border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); border: 1px solid var(--border-primary);">Medium Shadow</div>
+                                <div style="padding: 16px; background: var(--bg-primary); border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); border: 1px solid var(--border-primary);">Large Shadow</div>
+                                <div style="padding: 16px; background: var(--bg-primary); border-radius: 8px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); border: 1px solid var(--border-primary);">Extra Large Shadow</div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);<br>
+/* Medium elevation */</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Buttons Section -->
+            <section id="buttons" class="section">
+                <h2 class="section-title">Buttons</h2>
+                <p class="section-description">Interactive button components with multiple variants, sizes, and states including loading indicators.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Button Variants</h3>
+                        <div class="demo-content">
+                            <div class="button-group">
+                                <button class="btn btn-primary">Primary</button>
+                                <button class="btn btn-secondary">Secondary</button>
+                                <button class="btn btn-outline">Ghost</button>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<Button variant="primary">Primary</Button><br>
+<Button variant="secondary">Secondary</Button><br>
+<Button variant="ghost">Ghost</Button></div>
+                    </div>
+
+                    <div class="component-demo">
+                        <h3 class="component-title">Button Sizes</h3>
+                        <div class="demo-content">
+                            <div class="button-group">
+                                <button class="btn btn-primary btn-sm">Small</button>
+                                <button class="btn btn-primary">Medium</button>
+                                <button class="btn btn-primary btn-lg">Large</button>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<Button size="small">Small</Button><br>
+<Button size="medium">Medium</Button><br>
+<Button size="large">Large</Button></div>
+                    </div>
+
+                    <div class="component-demo">
+                        <h3 class="component-title">Button States</h3>
+                        <div class="demo-content">
+                            <div class="button-group">
+                                <button class="btn btn-primary">Default</button>
+                                <button class="btn btn-primary" disabled>Disabled</button>
+                                <button class="btn btn-primary">
+                                    <span style="display: inline-block; width: 12px; height: 12px; border: 2px solid transparent; border-top: 2px solid currentColor; border-radius: 50%; animation: spin 1s linear infinite; margin-right: 8px;"></span>
+                                    Loading
+                                </button>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<Button>Default</Button><br>
+<Button disabled>Disabled</Button><br>
+<Button loading>Loading</Button></div>
+                    </div>
+
+                    <div class="component-demo">
+                        <h3 class="component-title">Full Width Button</h3>
+                        <div class="demo-content">
+                            <button class="btn btn-primary" style="width: 100%;">Full Width Button</button>
+                        </div>
+                        <div class="code-snippet">
+<Button fullWidth>Full Width Button</Button></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cards Section -->
+            <section id="cards" class="section">
+                <h2 class="section-title">Cards</h2>
+                <p class="section-description">Container components for grouping related content with multiple variants and elevation levels.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Card Variants</h3>
+                        <div class="demo-content">
+                            <div style="display: flex; flex-direction: column; gap: 16px;">
+                                <div class="card" style="width: 100%;">
+                                    <div class="card-body">
+                                        <h4 style="margin-bottom: 8px; color: var(--text-primary);">Default Card</h4>
+                                        <p style="color: var(--text-secondary);">Standard card with default styling and medium elevation.</p>
+                                    </div>
+                                </div>
+                                <div class="card" style="width: 100%; box-shadow: var(--shadow-lg);">
+                                    <div class="card-body">
+                                        <h4 style="margin-bottom: 8px; color: var(--text-primary);">Elevated Card</h4>
+                                        <p style="color: var(--text-secondary);">Card with higher elevation for emphasis.</p>
+                                    </div>
+                                </div>
+                                <div class="card" style="width: 100%; border: 2px solid var(--border-primary); box-shadow: none;">
+                                    <div class="card-body">
+                                        <h4 style="margin-bottom: 8px; color: var(--text-primary);">Outlined Card</h4>
+                                        <p style="color: var(--text-secondary);">Card with border outline and no shadow.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<Card variant="default">Default</Card><br>
+<Card variant="elevated">Elevated</Card><br>
+<Card variant="outlined">Outlined</Card></div>
+                    </div>
+
+                    <div class="component-demo">
+                        <h3 class="component-title">Interactive Card</h3>
+                        <div class="demo-content">
+                            <button style="background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: 12px; padding: 16px; width: 100%; text-align: left; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='var(--shadow-lg)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='var(--shadow-sm)';">
+                                <h4 style="margin-bottom: 8px; color: var(--text-primary);">Clickable Card</h4>
+                                <p style="color: var(--text-secondary);">This card can be pressed for interaction.</p>
+                            </button>
+                        </div>
+                        <div class="code-snippet">
+<Card onPress={handlePress}><br>
+  &nbsp;&nbsp;Clickable Content<br>
+</Card></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Text Inputs Section -->
+            <section id="inputs" class="section">
+                <h2 class="section-title">Text Inputs</h2>
+                <p class="section-description">Form input components with labels, helper text, error states, and comprehensive validation support.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Input States</h3>
+                        <div class="demo-content">
+                            <div class="form-group">
+                                <label class="form-label">Default Input</label>
+                                <input type="text" class="text-input" placeholder="Enter your text here...">
+                                <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Helper text to guide the user</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Input *</label>
+                                <input type="email" class="text-input" placeholder="user@example.com" style="border-color: var(--interactive-primary); border-width: 2px;">
+                                <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">We'll use this to send you updates</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" style="color: var(--error-600);">Error Input</label>
+                                <input type="text" class="text-input error" placeholder="Invalid input" style="border-color: var(--error-500); border-width: 2px;">
+                                <div style="font-size: 12px; color: var(--error-600); margin-top: 4px;">This field is required</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Disabled Input</label>
+                                <input type="text" class="text-input" placeholder="This is disabled" disabled>
+                                <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">This field is not available</div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<TextInput<br>
+&nbsp;&nbsp;label="Email Address"<br>
+&nbsp;&nbsp;placeholder="user@example.com"<br>
+&nbsp;&nbsp;helperText="We'll use this to send updates"<br>
+&nbsp;&nbsp;required<br>
+/></div>
+                    </div>
+
+                    <div class="component-demo">
+                        <h3 class="component-title">Input Types</h3>
+                        <div class="demo-content">
+                            <div class="form-group">
+                                <label class="form-label">Text Input</label>
+                                <input type="text" class="text-input" value="Regular text input" title="Text Input">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Number Input</label>
+                                <input type="number" class="text-input" placeholder="123" title="Number Input">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Password Input</label>
+                                <input type="password" class="text-input" placeholder="Enter password" title="Password Input">
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<TextInput type="password" /><br>
+<TextInput type="number" /><br>
+<TextInput type="email" /></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Avatars Section -->
+            <section id="avatars" class="section">
+                <h2 class="section-title">Avatars</h2>
+                <p class="section-description">User profile images and initials with multiple sizes and comprehensive styling options.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Avatar Sizes</h3>
+                        <div class="demo-content">
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                    <div style="width: 32px; height: 32px; background: var(--primary-500); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: var(--neutral-0); font-size: 12px; font-weight: 600;">SM</div>
+                                    <span style="font-size: 12px; color: var(--text-secondary);">Small (32px)</span>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                    <div style="width: 40px; height: 40px; background: var(--primary-500); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: var(--neutral-0); font-size: 14px; font-weight: 600;">MD</div>
+                                    <span style="font-size: 12px; color: var(--text-secondary);">Medium (40px)</span>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                    <div style="width: 56px; height: 56px; background: var(--primary-500); border-radius: 28px; display: flex; align-items: center; justify-content: center; color: var(--neutral-0); font-size: 16px; font-weight: 600;">LG</div>
+                                    <span style="font-size: 12px; color: var(--text-secondary);">Large (56px)</span>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                    <div style="width: 80px; height: 80px; background: var(--primary-500); border-radius: 40px; display: flex; align-items: center; justify-content: center; color: var(--neutral-0); font-size: 18px; font-weight: 600;">XL</div>
+                                    <span style="font-size: 12px; color: var(--text-secondary);">XLarge (80px)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<Avatar size="small">SM</Avatar><br>
+<Avatar size="medium">MD</Avatar><br>
+<Avatar size="large">LG</Avatar><br>
+<Avatar size="xlarge">XL</Avatar></div>
+                    </div>
+
+                    <div class="component-demo">
+                        <h3 class="component-title">Avatar Variants</h3>
+                        <div class="demo-content">
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <div style="width: 48px; height: 48px; background: var(--primary-500); border-radius: 24px; display: flex; align-items: center; justify-content: center; color: var(--neutral-0); font-size: 16px; font-weight: 600;">AB</div>
+                                <div style="width: 48px; height: 48px; background: transparent; border: 2px solid var(--neutral-300); border-radius: 24px; display: flex; align-items: center; justify-content: center; color: var(--neutral-600); font-size: 16px; font-weight: 600;">CD</div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<Avatar variant="default">AB</Avatar><br>
+<Avatar variant="outline">CD</Avatar></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chips Section -->
+            <section id="chips" class="section">
+                <h2 class="section-title">Chips</h2>
+                <p class="section-description">Small pill-shaped components for labels, tags, and selections.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Chip Variants</h3>
+                        <div class="demo-content">
+                            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                <span class="chip">Default</span>
+                                <span class="chip chip-primary">Primary</span>
+                                <span class="chip" style="background: var(--secondary-200);">Secondary</span>
+                                <span class="chip" style="background: var(--success-100); color: var(--success-700);">Success</span>
+                                <span class="chip" style="background: var(--warning-100); color: var(--warning-700);">Warning</span>
+                                <span class="chip" style="background: var(--error-100); color: var(--error-700);">Error</span>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<Chip>Default</Chip><br>
+<Chip variant="primary">Primary</Chip><br>
+<Chip variant="success">Success</Chip></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigation Bar Section -->
+            <section id="navigation" class="section">
+                <h2 class="section-title">Navigation Bar</h2>
+                <p class="section-description">Top navigation component with title, left actions, and right actions for comprehensive app navigation.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Navigation Bar with Actions</h3>
+                        <div class="demo-content">
+                            <div style="background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: 8px; overflow: hidden;">
+                                <div style="height: 56px; background: var(--bg-primary); border-bottom: 1px solid var(--border-primary); display: flex; align-items: center; padding: 0 16px;">
+                                    <!-- Left Action -->
+                                    <div style="flex: 1; display: flex; align-items: center;">
+                                        <button style="background: none; border: none; padding: 8px; cursor: pointer; border-radius: 6px; color: var(--interactive-primary); display: flex; align-items: center; gap: 4px;" title="Go Back">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M19 12H5M12 19l-7-7 7-7"/>
+                                            </svg>
+                                            Back
+                                        </button>
+                                    </div>
+                                    <!-- Center Title -->
+                                    <div style="flex: 2; text-align: center;">
+                                        <h3 style="margin: 0; font-size: 18px; font-weight: 600; color: var(--text-primary);">Page Title</h3>
+                                    </div>
+                                    <!-- Right Actions -->
+                                    <div style="flex: 1; display: flex; justify-content: flex-end; gap: 8px;">
+                                        <button style="background: none; border: none; padding: 8px; cursor: pointer; border-radius: 6px; color: var(--interactive-primary);" title="Search">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <circle cx="11" cy="11" r="8"/>
+                                                <path d="m21 21-4.35-4.35"/>
+                                            </svg>
+                                        </button>
+                                        <button style="background: none; border: none; padding: 8px; cursor: pointer; border-radius: 6px; color: var(--interactive-primary);" title="Add to Favorites">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<NavigationBar<br>
+&nbsp;&nbsp;title="Page Title"<br>
+&nbsp;&nbsp;leftAction={backAction}<br>
+&nbsp;&nbsp;rightActions=[searchAction, favoriteAction]<br>
+/></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab Bar Section -->
+            <section id="tabbar" class="section">
+                <h2 class="section-title">Tab Bar</h2>
+                <p class="section-description">Bottom navigation component for switching between main app sections with icons and labels.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Tab Bar Navigation</h3>
+                        <div class="demo-content">
+                            <div style="background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: 8px; overflow: hidden;">
+                                <!-- Tab Bar -->
+                                <div style="height: 84px; background: var(--secondary-800); display: flex; align-items: center; justify-content: space-around; padding: 0 0 24px 0; position: relative;">
+                                    <!-- Home Tab (Active) -->
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div style="width: 24px; height: 24px; background: var(--primary-500); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                                <polyline points="9,22 9,12 15,12 15,22"/>
+                                            </svg>
+                                        </div>
+                                        <span style="font-size: 9px; color: var(--primary-500); text-align: center;">Home</span>
+                                    </div>
+                                    <!-- Search Tab -->
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div style="width: 24px; height: 24px; background: transparent; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--neutral-400)" stroke-width="2">
+                                                <circle cx="11" cy="11" r="8"/>
+                                                <path d="m21 21-4.35-4.35"/>
+                                            </svg>
+                                        </div>
+                                        <span style="font-size: 9px; color: var(--neutral-400); text-align: center;">Search</span>
+                                    </div>
+                                    <!-- Favorites Tab -->
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div style="width: 24px; height: 24px; background: transparent; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--neutral-400)" stroke-width="2">
+                                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                            </svg>
+                                        </div>
+                                        <span style="font-size: 9px; color: var(--neutral-400); text-align: center;">Favorites</span>
+                                    </div>
+                                    <!-- Profile Tab -->
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div style="width: 24px; height: 24px; background: transparent; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--neutral-400)" stroke-width="2">
+                                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                <circle cx="12" cy="7" r="4"/>
+                                            </svg>
+                                        </div>
+                                        <span style="font-size: 9px; color: var(--neutral-400); text-align: center;">Profile</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<TabBar<br>
+&nbsp;&nbsp;tabs=[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{ key: 'home', icon: homeIcon, label: 'Home' },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{ key: 'search', icon: searchIcon, label: 'Search' },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{ key: 'favorites', icon: heartIcon, label: 'Favorites' },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{ key: 'profile', icon: userIcon, label: 'Profile' }<br>
+&nbsp;&nbsp;]<br>
+/></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigation Section -->
+            <section id="navigation" class="section">
+                <h2 class="section-title">Navigation</h2>
+                <p class="section-description">Tab-based navigation components for organizing content.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Tab Navigation</h3>
+                        <div class="demo-content">
+                            <div class="nav-tabs">
+                                <button class="nav-tab active">Tab 1</button>
+                                <button class="nav-tab">Tab 2</button>
+                                <button class="nav-tab">Tab 3</button>
+                            </div>
+                            <div style="padding: 16px; background: var(--bg-secondary); border-radius: var(--radius-md);">
+                                Content for Tab 1
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<div class="nav-tabs">
+  <button class="nav-tab active">Tab 1</button>
+  <button class="nav-tab">Tab 2</button>
+</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Container Section -->
+            <section id="containers" class="section">
+                <h2 class="section-title">Container System</h2>
+                <p class="section-description">Layout containers for organizing content with consistent spacing and responsive behavior.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Container Variants</h3>
+                        <div class="demo-content">
+                            <div style="display: flex; flex-direction: column; gap: 16px;">
+                                <div style="background: var(--bg-secondary); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--border-primary); text-align: center;">
+                                    Default Container
+                                </div>
+                                <div style="background: var(--bg-secondary); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--border-primary); text-align: center; max-width: 480px; align-self: center; width: 100%;">
+                                    Narrow Container (max-width: 480px)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<Container>Default Container</Container><br>
+<Container variant="narrow">Narrow</Container></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grid System Section -->
+            <section id="grid" class="section">
+                <h2 class="section-title">Grid System</h2>
+                <p class="section-description">Responsive grid layout system for organizing content in columns with consistent spacing.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Grid Layout</h3>
+                        <div class="demo-content">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4);">
+                                <div style="background: var(--primary-100); padding: var(--space-4); border-radius: var(--radius-md); text-align: center; color: var(--primary-700);">Item 1</div>
+                                <div style="background: var(--primary-200); padding: var(--space-4); border-radius: var(--radius-md); text-align: center; color: var(--primary-800);">Item 2</div>
+                                <div style="background: var(--primary-300); padding: var(--space-4); border-radius: var(--radius-md); text-align: center; color: var(--neutral-0);">Item 3</div>
+                                <div style="background: var(--primary-400); padding: var(--space-4); border-radius: var(--radius-md); text-align: center; color: var(--neutral-0);">Item 4</div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<Grid container><br>
+&nbsp;&nbsp;<Grid item xs={6} md={3}>Item 1</Grid><br>
+&nbsp;&nbsp;<Grid item xs={6} md={3}>Item 2</Grid><br>
+&nbsp;&nbsp;<Grid item xs={6} md={3}>Item 3</Grid><br>
+&nbsp;&nbsp;<Grid item xs={6} md={3}>Item 4</Grid><br>
+</Grid></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stack Layout Section -->
+            <section id="stack" class="section">
+                <h2 class="section-title">Stack Layout</h2>
+                <p class="section-description">Vertical layout component for stacking content with consistent spacing between elements.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Stack Spacing</h3>
+                        <div class="demo-content">
+                            <div style="display: flex; flex-direction: column; gap: 12px; background: var(--bg-secondary); padding: var(--space-4); border-radius: var(--radius-md);">
+                                <div style="background: var(--primary-100); padding: var(--space-3); border-radius: var(--radius-sm); text-align: center;">Item 1</div>
+                                <div style="background: var(--primary-200); padding: var(--space-3); border-radius: var(--radius-sm); text-align: center;">Item 2</div>
+                                <div style="background: var(--primary-300); padding: var(--space-3); border-radius: var(--radius-sm); text-align: center;">Item 3</div>
+                                <div style="background: var(--primary-400); padding: var(--space-3); border-radius: var(--radius-sm); text-align: center;">Item 4</div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<Stack spacing="medium"><br>
+&nbsp;&nbsp;<div>Item 1</div><br>
+&nbsp;&nbsp;<div>Item 2</div><br>
+&nbsp;&nbsp;<div>Item 3</div><br>
+</Stack></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- List Components Section -->
+            <section id="list" class="section">
+                <h2 class="section-title">List Components</h2>
+                <p class="section-description">List and ListItem components for displaying collections of content with consistent styling.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Basic List</h3>
+                        <div class="demo-content">
+                            <div style="background: var(--bg-primary); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border-primary); overflow: hidden;">
+                                <div style="padding: var(--space-4); border-bottom: 1px solid var(--border-primary); display: flex; align-items: center; gap: var(--space-3);">
+                                    <div style="width: 24px; height: 24px; background: var(--primary-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-600); font-size: 12px; font-weight: 600;">1</div>
+                                    <div>
+                                        <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 2px;">List Item 1</div>
+                                        <div style="font-size: 12px; color: var(--text-secondary);">Secondary text</div>
+                                    </div>
+                                </div>
+                                <div style="padding: var(--space-4); border-bottom: 1px solid var(--border-primary); display: flex; align-items: center; gap: var(--space-3);">
+                                    <div style="width: 24px; height: 24px; background: var(--primary-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-600); font-size: 12px; font-weight: 600;">2</div>
+                                    <div>
+                                        <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 2px;">List Item 2</div>
+                                        <div style="font-size: 12px; color: var(--text-secondary);">Secondary text</div>
+                                    </div>
+                                </div>
+                                <div style="padding: var(--space-4); display: flex; align-items: center; gap: var(--space-3);">
+                                    <div style="width: 24px; height: 24px; background: var(--primary-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-600); font-size: 12px; font-weight: 600;">3</div>
+                                    <div>
+                                        <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 2px;">List Item 3</div>
+                                        <div style="font-size: 12px; color: var(--text-secondary);">Secondary text</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<List><br>
+&nbsp;&nbsp;<ListItem<br>
+&nbsp;&nbsp;&nbsp;&nbsp;title="List Item 1"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;subtitle="Secondary text"<br>
+&nbsp;&nbsp;/><br>
+</List></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grid Section -->
+            <section id="grid" class="section">
+                <h2 class="section-title">Grid System</h2>
+                <p class="section-description">Responsive grid layout for organizing content in columns.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Grid Layout</h3>
+                        <div class="demo-content">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4);">
+                                <div style="background: var(--primary-100); padding: var(--space-4); border-radius: var(--radius-md); text-align: center;">Item 1</div>
+                                <div style="background: var(--primary-200); padding: var(--space-4); border-radius: var(--radius-md); text-align: center;">Item 2</div>
+                                <div style="background: var(--primary-300); padding: var(--space-4); border-radius: var(--radius-md); text-align: center;">Item 3</div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4);">
+  <div>Item 1</div>
+  <div>Item 2</div>
+</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section id="loading" class="section">
+                <h2 class="section-title">Loading States</h2>
+                <p class="section-description">Loading indicators, skeleton states, and progressive loading for better user experience.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Loading Spinner</h3>
+                        <div class="demo-content">
+                            <div style="display: flex; flex-direction: column; gap: 16px; align-items: center;">
+                                <div style="display: flex; align-items: center; gap: 16px;">
+                                    <div style="width: 16px; height: 16px; border: 2px solid var(--secondary-200); border-top: 2px solid var(--interactive-primary); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                                    <span>Small Spinner</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 16px;">
+                                    <div style="width: 24px; height: 24px; border: 2px solid var(--secondary-200); border-top: 2px solid var(--interactive-primary); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                                    <span>Medium Spinner</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 16px;">
+                                    <div style="width: 32px; height: 32px; border: 2px solid var(--secondary-200); border-top: 2px solid var(--interactive-primary); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                                    <span>Large Spinner</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<Loading size="small" /><br>
+<Loading size="medium" /><br>
+<Loading size="large" /></div>
+                    </div>
+
+                    <div class="component-demo">
+                        <h3 class="component-title">Skeleton Loading</h3>
+                        <div class="demo-content">
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div style="height: 20px; background: var(--neutral-200); border-radius: 4px; animation: pulse 1.5s ease-in-out infinite alternate;"></div>
+                                <div style="height: 20px; background: var(--neutral-200); border-radius: 4px; width: 80%; animation: pulse 1.5s ease-in-out infinite alternate;"></div>
+                                <div style="height: 20px; background: var(--neutral-200); border-radius: 4px; width: 60%; animation: pulse 1.5s ease-in-out infinite alternate;"></div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<Skeleton variant="text" /><br>
+<Skeleton variant="rectangular" width="80%" /></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Modals Section -->
+            <section id="modals" class="section">
+                <h2 class="section-title">Modals</h2>
+                <p class="section-description">Overlay dialogs for important information, actions, and user confirmations with proper accessibility.</p>
+
+                <div class="component-grid">
+                    <div class="component-demo">
+                        <h3 class="component-title">Modal Dialog</h3>
+                        <div class="demo-content">
+                            <button class="btn btn-primary" onclick="showModal()" title="Open Modal Dialog">Open Modal</button>
+                            <div id="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); align-items: center; justify-content: center; z-index: 1000; padding: var(--space-4);">
+                                <div style="background: var(--bg-primary); border-radius: 12px; box-shadow: var(--shadow-xl); max-width: 400px; width: 100%; overflow: hidden;">
+                                    <div style="padding: var(--space-6);">
+                                        <h3 style="margin-bottom: var(--space-4); color: var(--text-primary);">Modal Title</h3>
+                                        <p style="margin-bottom: var(--space-6); color: var(--text-secondary); line-height: 1.6;">This is a modal dialog component with proper accessibility support and responsive design.</p>
+                                        <div style="display: flex; justify-content: flex-end; gap: var(--space-3);">
+                                            <button class="btn btn-secondary" onclick="hideModal()" title="Cancel Action">Cancel</button>
+                                            <button class="btn btn-primary" onclick="hideModal()" title="Confirm Action">Confirm</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="code-snippet">
+<Modal<br>
+&nbsp;&nbsp;title="Modal Title"<br>
+&nbsp;&nbsp;actions=[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{ label: 'Cancel', onPress: handleCancel },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{ label: 'Confirm', onPress: handleConfirm }<br>
+&nbsp;&nbsp;]<br>
+><br>
+&nbsp;&nbsp;Modal content goes here<br>
+</Modal></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Add smooth scrolling for navigation
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+
+                    // Update active state
+                    document.querySelectorAll('.sidebar-nav a').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Modal functionality
+        function showModal() {
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function hideModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Add click outside to close modal
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideModal();
+            }
+        });
+
+        // Add CSS animation for spinner
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                to { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
